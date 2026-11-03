@@ -1,0 +1,124 @@
+<html>
+    <head>
+        <titlE>Data viewer</titlE>
+    <style>
+        body {
+            font-family: arial, sans-serif;
+            background-color: #f3f7ff;
+            color: #222222;
+            text-align: centre;
+        }
+        .event card{
+            width : 520px;
+            background-color: white;
+            border: 3px, solid, #3b82f6;
+            border-radius: 18px;
+            margin: 40px, auto;
+            padding: 25px;
+            box-shadow: 0 0 18px #93c5fd;
+            
+        }
+        h1{
+            color:#1d4ed8;
+        }
+        button{
+            background-color: #2563eb;
+            color:white;
+            border: none;
+            border-radius: 25px;
+            padding: 12px 24px;
+            font-size: 16px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        button:hoover{
+            background-color:#1e40af
+        }
+        .info-box{
+            background-color: #eff6ff;
+            border: 2px dashed #60a5fa;
+            border-radius: 12px;
+            margin-top: 18px;
+            padding:15px;
+            text-align: left;
+            line-height: 1.7;
+        }
+        #status{
+            color:#16a34a;
+            font-weight: bold;
+            font-size: 18px;
+        }
+        #jsonOutput{
+            color: #7c2d12;
+            font-size: 14px;
+            word-wrap : break-word
+        }
+    </style>
+    </head>
+    <body>
+        <div class ="event card">
+            <h1>school event data reveiwer!</h1>
+            <p>
+                Click the button to load the school event data details using JSON and asynchronous Javascript
+            </p>
+            <button onclick="showSchoolEvent()">Load data event details</button>
+            <div class="info-box">
+                <h2>event details</h2>
+                <p id="eventDetails"></p>
+            </div>
+            <div class="info-box">
+                <h2>JSON text output</h2>
+                <p id="jsonOutput"></p>
+            </div>
+        </div>
+        <script>
+            //callback function
+            function showLoadingMessage(message){
+                document.getElementById("status").innerHTML = message;
+            }
+            //promise in javascript
+            function fetchSchoolEventData(calback){
+                callback("Loading school event data...please wait.");
+                return new promise(function(resolve) {
+                    //Asychronous Javascript using setTimeout()
+                    setTimeout(function() {
+                        //JSON data 
+                        let schoolEvent = {
+                            eventName = "annual science fair",
+                            date = "25 august 2026",
+                            time = "10:00AM",
+                            venue = "school auditorium",
+                            coordinator = "ms.priya",
+                            participants : 120,
+                            isRegistrationOpen = True
+                        };
+                        resolve(schoolEvent);
+
+                    }, 2000);
+                });
+            }
+            //async/wait in javascript
+            async function showSchoolEvent() {
+                let eventData = await fetchSchoolEventData(showLoadingMessage);
+                document.getElementById("status").innerHTML = "Event data loaded successfully!";
+                //JSON.stringfy()
+                let jsonText = JSON.stringfy(eventData);
+                //JSON.parse()
+                let parsedEvent = JSON.parse(jsonText);
+                // string concatenation to build the final display message let eventMessage = "";
+                eventMessage = eventMessage + "Event name:" + parsedEvent.eventName + "<br>";
+                 eventMessage = eventMessage + "time:" + parsedEvent.time+ "<br>"; 
+                  eventMessage = eventMessage + "venue:" + parsedEvent.venue + "<br>"; 
+                   eventMessage = eventMessage + "coordinator:" + parsedEvent.coordinator + "<br>"; 
+                    eventMessage = eventMessage + "participants:" + parsedEvent.participants + "<br>";  
+                    if (parsedEvent.isRegistrationOpen === true) {
+                        eventMessage = eventMessage + "Registration status: Open";
+                    } else{
+                        eventMessage = eventMessage + "Registration status :closed";
+                    }           
+                    document.getElementById("eventDetails").innerHTML = eventMessage;
+                    document.getElementById("jsonOutput").innerHTML = jsonText;
+            }
+        </script>
+    </body>
+</html>
