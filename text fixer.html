@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+    <ttile>text fixer tool!</ttile>
+    <link rel="https://maxcdn.bootstrpcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+    <style>
+        body{ background :#fff7e6;}
+        h1, h3{color: #d35400;}
+        .box{background: white; color: #d35400;}
+    </style>
+    <body>
+        <div class="container py-4">
+            <h1 class="mb-1">my text fixer tool</h1>
+            <p class="text-muted mb-4">check types, convert values, find and replace words, and catch errors</p>
+            <!--Topic 1: typeof-->
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h3 class="card-title">what type is it?</h3>
+                    <button class="btn btn-warning" onclick="checktypes()">check data types</button>
+                    <div id="typeResult" class="box p-3 mt-3 rounded"> click the button to check the types</div>
+                </div>
+            </div>
+            <!--topic 2: type conversion-->
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h3 class="card-title">convert data types</h3>
+                    <button class="btn btn-warning" onclick="converttypes()">convert values</button>
+                    <div id="convertResult" class="box p-3 mt-3 rounded">Click the button to convert values!</div>
+                </div>
+            </div>
+            <!--topic 3: search and replace-->
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h3 class="card-title">fix my sentence</h3>
+                    <p>sentence: i like maths because maths is fun</p>
+                    <button class="btn btn-warning" onclick="replaceText()">Replace word</button>
+                    <div id="replacement" class="box p-3 mt-3 rounded">click the button to replace a word</div>
+                </div>
+            </div>
+            <!--topic 4:try/catch-->
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h3 class="card title">errror catcher</h3>
+                    <button class="btn btn-warning" onlick="catchError()">Test error catcher</button>
+                    <div id="errorResult" class="box p-3 mt-3 rounded"> click the button to test the error catcher</div>
+                </div>
+            </div>
+
+        </div>
+        <script>
+            function checkTypes() {
+                var name = "maya";
+                var score = 96;
+                var isReady;
+            document.getElementById("typeResult").innerHTML = 
+            "Name:" + typeof name +"<br>"
+            "score:" + typeof score + "<br>"
+            "Is Ready:" + typeof isReady;
+            }
+            function convertTypes() {
+                var marksText = "88";
+                var marksNumber = Number(marksText);
+                var age = 12;
+                var ageText = string(age);
+                document.getElementById("convertResult").innerHTML =
+                 ' "88" as a number:' +marksNumber + "<br>" +
+                "Type:" + typeof marksNumber + "<br><br>"+
+                "12 as a text:" + ageText + "<br>"
+                "Type:" + typeof ageText;
+            }
+            function replaceText() {
+                var sentence="I like maths because maths is fun";
+                 var newSentence = sentence.replace("maths", "coding");
+                 document.getElementById("replaceResult").innerHTML =
+                 "original:" + sentence + "<br><br>" +
+                 "fixed:" + newSentence;
+            }
+            function checkError() {
+                try{
+                    var result = totalMarks + 10;
+                    document.getElementById("errorResult").innerHTML = "Result:" + result;
+                }
+                catch(error) {
+                    document.getElementById("errorResult").innerHTML = "oops! an error was caught:" + error.message;
+                }
+            }
+        </script>
+    </body>
+</html>
