@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Digital zoo manager</title>
+        <style>
+            body {
+                font-family: arial, sans-serif;
+                background-color: aliceblue;
+                text-align: centre;
+                color: #222222;
+            }
+            h1{
+                color: darkgreen;
+            }
+            #zoo {
+                width:420px;
+                border: 3px solid darkgreen;
+                border-radius:12px;
+                background-color:white;
+                margin:20px auto;
+                padding:15px;
+            }
+            .zone{
+                border:2px solid seagreen;
+                border-radius: 8px;
+                margin:10px;
+                padding:12px;
+                background-color: #f0fff0;
+                text-align:left;
+            }
+            .animal{
+                font-weight:bold;
+                color: darkorange;
+            }
+            button{
+                background-color: darkgreen;
+                color:white;
+                border:none;
+                border-radius:20px;
+                padding:10px 22px;
+                cursor:pointer;
+                font-weight:bold;
+            }
+            #output{
+                width:420px;
+                border:2px dashed darkgreen;
+                border-radius:10px;
+                background-color: #ffffff;
+                margin:20px auto;
+                padding:12px;
+                text-align:left;
+            }
+        </style>
+    </head>
+    <body>
+        <h1>Digital zoo manager</h1>
+        <p>use Javascript and the DOM to explore animals, zones, parent nodes,child nodes and sibling nodes</p>
+        <div id="zoo">
+            <div class="zone" id="lionZone">
+                <h2>Lion zone</h2>
+                <p>Animal:<span class="animal">Lion</span></p>
+            </div>
+            <div class="zone" id="elephantZone">
+                <h2>Elephant zone</h2>
+                <p>Animal: <span class="animal">Elephant</span></p>
+            </div>
+            <div class="zone" id="pandaZone">
+                <h2>Elephant zone</h2>
+                <p> Animal: <span class="animal">Panda</span></p>
+            </div>
+
+        </div>
+        <button onclick="manageZoo()">Manage zoo</button>
+        <div id="output">zoo information will appear</div>
+        <script>
+            function manageZoo() {
+                //HTML DOM: selecting elements from the webpage
+                let zoo = document.getElementById("zoo");
+                let lionzone = document.getElementById("lionZone");
+                 let elephantzone = document.getElementById("elephantZone");
+                  let pandazone = document.getElementById("pandaZone");
+                  let output = document.getElementById("output");
+                //The DOM tree: zoo is the parent container of all animal zones let parentNodeName = lionzone.parentNode.id;
+                //parent, chid and sibing nodes
+                let firstChildzone = zoo.children[0].id;
+                let secondChildzone = zoo.children[1].id;
+                let nextSiblingzone = lionZone.nextElementSibling.id;
+                let previousSibling = pandaZone.previousElementSibling.id;
+                //types of nodes
+                let elementNodeType = lionZone.nodeType;
+                let textNodeType = lionZone.firstChild.nodeType;
+                //javascript and DOM: changing content and style
+                lionZone.style.backgroundColor = "#fff3cd";
+                elephantZone.style.backgroundColor = "#d1ecf1";
+                pandaZone.styke.backgroundColor = "#f8d7da";
+                lionZone.querySelector("h2").innerHTML = "updated Lion zone";
+                elephantZone.querySelector("h2").innerHTML = "updated Elephant zone";
+                pandaZone.querySelector("h2").innerHTML = "updated Panda zone";
+                output.innerHTML =
+                "<strong> DOM tree Information</strong><br>" +
+                "parent of lion Zone:" + "parentNodeName" + "<br>"
+                "First child of Zoo:" + firstChildZone + "<br>"
+                "Second child of Zoo:" + secondChildZone + "<br><br>" +
+                "<strong> sibling Node Information: </strong><br>" +
+                "Next sibling of Lion Zone:" + nextSiblingZone + "<br>" +
+                "previous sibling of Panda Zone:" + previousSiblingZone + "<br><br>"
+                "<>strong> Types of Nodes:</strong><br>"
+                "Lion Zone element node type:" + elementNodeType + "<br>"
+                "Lion Zone first child text node type:" + textNodeType + "<br><br>" +
+                "<strong> DOM update:</strong><br>" +
+                "the animal zone headings and background colors were updates using Javascript.";
+            }
+        </script>
+    </body>
+</html>
