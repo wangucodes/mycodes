@@ -84,13 +84,13 @@
                     setTimeout(function() {
                         //JSON data 
                         let schoolEvent = {
-                            eventName = "annual science fair",
-                            date = "25 august 2026",
-                            time = "10:00AM",
-                            venue = "school auditorium",
-                            coordinator = "ms.priya",
+                            eventName: "annual science fair",
+                            date: "25 august 2026",
+                            time: "10:00AM",
+                            venue: "school auditorium",
+                            coordinator: "ms.priya",
                             participants : 120,
-                            isRegistrationOpen = True
+                            isRegistrationOpen: True
                         };
                         resolve(schoolEvent);
 
@@ -105,7 +105,8 @@
                 let jsonText = JSON.stringfy(eventData);
                 //JSON.parse()
                 let parsedEvent = JSON.parse(jsonText);
-                // string concatenation to build the final display message let eventMessage = "";
+                // string concatenation to build the final display message 
+                let eventMessage = "";
                 eventMessage = eventMessage + "Event name:" + parsedEvent.eventName + "<br>";
                  eventMessage = eventMessage + "time:" + parsedEvent.time+ "<br>"; 
                   eventMessage = eventMessage + "venue:" + parsedEvent.venue + "<br>"; 
@@ -114,7 +115,7 @@
                     if (parsedEvent.isRegistrationOpen === true) {
                         eventMessage = eventMessage + "Registration status: Open";
                     } else{
-                        eventMessage = eventMessage + "Registration status :closed";
+                        eventMessage = eventMessage + "Registration status :Closed";
                     }           
                     document.getElementById("eventDetails").innerHTML = eventMessage;
                     document.getElementById("jsonOutput").innerHTML = jsonText;
