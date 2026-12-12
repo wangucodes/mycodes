@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html>
+    <title> event registration form</title>
+    <head>
+    <style>
+        body{
+            font-family: arial, sans-serif;
+            background-color: #f4f7ff;
+            color: #222222;
+            text-align: centre;
+        }
+        .form-card{
+            width:520px;
+            background-color:white ;
+            border: 3px solid #3b82f6;
+            border-radius: 18px;
+            margin: 40px auto;
+            padding: 25px;
+            box-shadow: 0 0 18px #93c5fd;
+        }
+        h1{
+            color:#1d4ed8;
+        }
+        label{
+            display: block;
+            text-align: left;
+            font-weight: bold;
+            margin-top: 12px;
+        }
+        input,
+        select{
+            width: 95%;
+            padding: 10px;
+            margin-top:6px;
+            border:2px solid #93c5fd;
+            border-radius:8px;
+            font-size:15px;
+        }
+        button{
+            background-color:#2563eb ;
+            color: white;
+            border:none ;
+            border-radius: 25px;
+            padding: 12px 24px;
+            font-size: 16px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top:18px;
+        }
+        button:hover{
+            background-color: #1e40af;
+        }
+        #feedback{
+            margin-top:20px;
+            padding: 15px;
+            border-radius: 12px;
+            font-weight: bold;
+            line-height: 1.6;
+        }
+        .success{
+            background-color:#dcfce7 ;
+            color: #166534;
+            border: 2px solid #22c55e;
+        }
+        .error {
+            background-color:#fee2e2 ;
+            color: #911b1b;
+            border:2px solid #ef4444 ;
+        }
+    </style>
+    </head>
+    <body>
+        <div class="form-card">
+            <h1>event registration form</h1>
+            <p>fill in the form to register for the school event and generate your event pass.</p>
+            <form id="eventForm">
+                <label for="studentName">Name</label>
+                <input
+                type="text"
+                id="studentName"
+                required
+                minlength="3"
+                placeholder="Enter your name"
+                >
+                <Label for="email">Enter your email</Label>
+                <input type="email"
+                id="email"
+                required
+                placeholder="Enter your email"
+                >
+                <Label for="age">Age</Label>
+                <input
+                type="number"
+                id="Age"
+                required
+                min="8"
+                max="18"
+                placeholder="Enter your age"
+                >
+                <Label for="eventName">Choose event</Label>
+                <select id="eventName" required>
+                    <option value="">select an event</option>
+                    <option value="Science fair">Science fair</option>
+                    <option value="Coding workshop">Coding workshop</option>
+                    <option value="Art competition">Art competiton</option>
+                    <option value="sports day">Sports day</option>
+                </select>
+                <button type="button" onclick="registerEvent()">Register Now</button>
+            </form>
+            <div id="feedback">
+                waiting for registration...
+            </div>
+        </div>
+        <script>
+            function registerEvent() {
+                let form = document.getElementById("eventForm");
+                let feedback = document.getElementById("feedback");
+                try{
+                    //contraint validation API
+                    if(!form.checkValidity()) {
+                        throw form.reportValidity();
+                    }
+                    //Assesing from data
+                    let studentName = document.getElementById("studentNmae").value;
+                    let email = document.getElementById("email").value;
+                    let age = document.getElementById("age").value;
+                    let enetName = document.getElementById("eventName").value;
+                    //writing validation conditions
+                    if (studentName.length < 3) {
+                        throw "Name must have atleast 3 characters.";
+                    }
+                    if (age <8 || age >18) {
+                        throw "age must be between 8 and 18";
+                    }
+                    if (eventName ==="") {
+                        throw "please select an event.";
+                    }
+                    //DOM feedback before timer
+                    feedback.className ="";
+                    feedback.innerHTML ="Checking your registraion details...";
+                    //Tmers and Random numbers
+                    setTimeOut(function() {
+                        let passNumber = Math.floor(Math.random() * 9000) +1000;
+                        feedback.className = "success"
+                        feedback.innerHTML =
+                        "registraition successful! <br>" +
+                        "Email: " + email + "<br>"+
+                        "Age:" + age + "<br>" +
+                        "Event:" + eventName + "<br>"+
+                        "Your Event Pass Number:EVT-" +passNumber;}, 2000);
+                    } catch (error) {
+                        //DOM feedback for errors
+                        feedback.className = "error";
+                        if (error !== undefined) {
+                            feedback.innerHTML = "registration failed:" + error;
+                        } else {
+                            feedback.innerHTML = "Please complete all required fields correctly.";
+                        }
+                }
+            }
+        </script>
+    </body>
+</html>
